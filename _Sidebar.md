@@ -14,6 +14,10 @@
 *   [Feature Status](Feature-Status)
 *   [Troubleshooting](Troubleshooting)
 
+**Playing**
+
+*   [Single Player](Single-Player)
+
 **Developer tools**
 
 *   [Catalog](Catalog)

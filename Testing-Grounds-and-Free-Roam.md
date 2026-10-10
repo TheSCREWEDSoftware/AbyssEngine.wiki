@@ -4,31 +4,68 @@ Both are in **Main menu › Map Editor**. They share the same engine.
 
 | | Testing Grounds | Free Roam |
 |---|---|---|
-| **Map** | Your `testing_grounds` map, or the built-in arena (grass with a dirt square and four training monsters), or the map from the editor's **Play** button | Starts in the **Rogue Encampment**; teleport between the game's fixed outdoor areas |
+| **Map** | Your `testing_grounds` map, or the built-in arena (grass with a dirt square and four training monsters), or the map from the editor's **Play** button | Starts in the **Rogue Encampment**; teleport to the towns, fixed areas, wilderness and dungeons |
 | **Bottom buttons** | Back · Class · Walk · Monsters · Clear · Combat | Back · Class · Walk · Places · Monsters · Combat |
 
 ## Controls
 
 | | |
 |---|---|
-| **Left click** | Walk there (hold to keep following the mouse). With combat on, clicking a monster or NPC walks up and attacks it. |
+| **Left click** | Walk there, around walls and objects (hold to keep following the mouse). If the spot can't be reached you walk to the closest point you can. With combat on, clicking a monster or NPC walks up and attacks it. Clicking a chest, door, shrine or waypoint walks over and opens / activates it. |
 | **Right click** | Drop the monster selected in the **Monsters** list |
 | **Shift + right click** | Remove the unit under the mouse |
 | **R** / Walk button | Walk or run |
 | **C** / Combat button | Combat on or off |
 | **P** / Preview button | Placement preview on or off |
+| **L** | Lighting: day (full brightness), dusk, night (a pool of light around you) |
 | **B** | Show the sub-tiles you can't walk on |
+| **N** | Free Roam: a new random world (the area you're in is built again from the new seed) |
 | Mouse wheel | Zoom |
 | **Esc** / Back | Leave (back to the editor if you came from **Play**) |
 | Class button | Switch character on the spot (Amazon, Sorceress, Necromancer, Paladin, Barbarian, Druid, Assassin) |
 
 ## Places (Free Roam)
 
-Act 1: Rogue Encampment, Monastery Gate, Outer Cloister, Inner Cloister, Tristram ·
-Act 2: Lut Gholein · Act 3: Kurast Docktown · Act 4: The Pandemonium Fortress · Act 5: Harrogath
+The list follows the game's order of areas, act by act.
 
-They come with the NPCs the game places in them (Akara, Kashya, Charsi, Gheed, Warriv; Atma, Drognan, Fara; ...).
-Dungeons and the randomly generated wilderness (Blood Moor, ...) are not in the list (see [Feature Status](Feature-Status)).
+*   **Fixed areas**: the five towns, Monastery Gate, Outer and Inner Cloister, Tristram. They come with the NPCs the game
+    places in them (Akara, Kashya, Charsi, Gheed, Warriv; Atma, Drognan, Fara; ...), who stroll around their spot like in
+    the game (guards stay put).
+*   **Randomly built areas**: the wilderness (Blood Moor, Cold Plains, ..., the desert, the Outer Steppes, the Highlands,
+    ...), the dungeons (Den of Evil, caves, Crypt, Jail, Catacombs, sewers, tombs, ..., Worldstone Keep), the Act 3 jungle
+    and the Bloody Foothills. They're put together from the game's pieces every time you go there ("Building ..."), with
+    monsters from the area's list; press **N** for another layout. You start at the entrance room of a dungeon, and on
+    open ground near the middle of the wilderness.
+
+Monsters that aren't fighting wander a little. Kurast, Travincal, the Arcane Sanctuary and the Chaos Sanctum aren't in
+the list yet (see [Feature Status](Feature-Status)).
+
+## World seed
+
+Every randomly built area comes from one **world seed**: the same seed always builds the same world (the same Blood
+Moor, the same Den of Evil, the encampment with the same exit). It's shown in the status bar and at the bottom of the
+**Places** panel:
+
+*   **Random** (or **N**): a new random seed.
+*   Type a number in the box and click **Use** (or Enter): that world. A seed you typed is kept the next time you open
+    Free Roam; otherwise every visit starts with a random one.
+
+Changing the seed builds the area you're in again from it.
+
+## Walking between areas
+
+Areas are joined up like in the game, so you can walk from one into the next:
+
+*   **On foot**: walk out of the Rogue Encampment into the Blood Moor, then on to the Cold Plains, Stony Field, Dark
+    Wood, Black Marsh and Tamoe Highland (and the Burial Grounds off the Cold Plains). Act 2: Lut Gholein to the Rocky
+    Waste, Dry Hills, Far Oasis, Lost City and Valley of Snakes. Act 4: the Pandemonium Fortress to the Outer Steppes,
+    Plains of Despair and City of the Damned. Act 5: Harrogath to the Bloody Foothills, Rigid Highlands and Arreat
+    Plateau. Each area has a gap in its border on the side that leads on (the world seed picks the side); you arrive just
+    inside the gap that leads back.
+*   **Entrances**: click a cave mouth, the Den of Evil, a tomb door, the Forgotten Tower, stairs up or down, the sewers
+    and the harem in Lut Gholein, ... to go in (walking across one doesn't take you in). Dungeons lead down level by level
+    (Cave Level 1 to Cave Level 2, Jail 1 to 2 to 3, ...) and back up.
+*   An exit that leads somewhere not built yet says "That way isn't open yet".
 
 ## Monsters list and placement preview
 
@@ -42,7 +79,10 @@ Grounds) removes everything you dropped.
 A debugging switch for fighting between you and the NPCs/monsters:
 
 *   **Off**: nobody fights; walk around freely.
-*   **On**: NPCs and monsters within about 10 sub-tiles come at you and attack. Click one to attack it; its name and a
+*   **On**: NPCs and monsters within about 10 sub-tiles come at you (around walls if needed) and attack, but only those
+    that have an attack animation (in town that's the rogue scouts; Gheed, Akara, Charsi and the other traders keep
+    strolling). A unit only does what it has an animation for: without a get-hit animation it doesn't flinch, and
+    without death or corpse graphics it simply disappears when killed. You can still attack anyone. Click one to attack it; its name and a
     life bar show over it.
     *   Monster life and damage: the game's own tables (`monstats.txt` percentages of the `MonLvl.txt` base values,
         normal difficulty). A Zombie has 7-12 life and hits for 1-3.
@@ -50,9 +90,19 @@ A debugging switch for fighting between you and the NPCs/monsters:
         value; NPCs, which have no life in the tables, get 20).
     *   When you die you come back at the start after 3 seconds, and monsters leave you alone for 3 more.
 
+## Objects
+
+Areas come with their objects: chests, doors, shrines, waypoints, torches, campfires, corpses, ... Torches and fires
+burn. Hovering a chest, door, shrine or waypoint shows its name; click it and you walk over and open it (chests open,
+doors open and let you through, shrines and waypoints light up), with the game's sound. Objects block walking where
+the game says they do (a closed door, a chest, a shrine's base). What they do beyond that (loot, shrine effects,
+travelling by waypoint) isn't in yet. In the Testing Grounds objects can be dropped from the Monsters list's
+**Others** tab.
+
 ## Known limits
 
-*   **No pathfinding**: you and the monsters walk in a straight line, sliding along walls, and stop when stuck.
-*   NPCs don't walk around or talk.
+*   Units don't avoid bumping into each other (they can stand in the same spot).
+*   NPCs don't talk or trade yet.
 *   Combat is melee only, no skills, levels or experience.
-*   Objects (chests, waypoints, doors) aren't there yet.
+*   Waypoints don't take you anywhere in Free Roam (use the Places list); some links aren't there yet (Act 3, the
+    Monastery, Tristram's portal, the Arcane Sanctuary).
