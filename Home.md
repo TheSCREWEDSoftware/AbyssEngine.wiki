@@ -5,8 +5,9 @@ the game's original data files (the MPQs from your own copy of the game) and dra
 portable engine.
 
 > **Status:** early. The engine boots to the main menu and has a set of developer tools (Catalog, Map Editor, Testing
-> Grounds, Free Roam). Single Player is a first playable version: create a character, fight, gain levels, save; no
-> items, skills or quests yet. Multiplayer isn't there.
+> Grounds, Free Roam). Single Player is a first playable version: create a character, fight, gain levels, spend skill
+> points, wear items, drink potions, save; no casting, drops or quests yet. Multiplayer is a first version: host or
+> join a game (LAN, online or by address) and see each other walk around and chat; monsters aren't shared yet.
 > See **[Feature Status](Feature-Status)** for exactly what works and what doesn't.
 
 ## Installation guide
@@ -30,6 +31,7 @@ Follow these in order. Each page ends with a link to the next one.
 ## Playing
 
 *   [Single Player](Single-Player): characters, creation, levels and stats, controls
+*   [Options](Options): gameplay (movement type, see-through), controls and key binding, `options.ini`
 
 ## Developer tools
 

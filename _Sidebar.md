@@ -17,6 +17,9 @@
 **Playing**
 
 *   [Single Player](Single-Player)
+*   [Multiplayer](Multiplayer)
+*   [Options](Options)
+*   [Controls](Controls)
 
 **Developer tools**
 
