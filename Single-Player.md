@@ -196,6 +196,15 @@ the inventory. Gold too: at the stash the inventory's coin button puts gold in (
 levels), and the stash's own coin button takes it out (no more than you can carry). Walking away, closing the
 inventory or opening the character screen closes it. The stash is kept with the character.
 
+**Pages**: like the inventory, the stash has as many pages as **Options › Gameplay › Stash** says (1 to 255; a
+multiplayer game sets its own), turned with the arrows under the grid (`2/5`); an item carried along can be put down on
+another page. Never fewer pages than have something on them.
+
+**Shared stash** (expansion characters): the **Personal** / **Shared** tabs under the grid switch to a stash every
+character on this computer shares (softcore and hardcore characters each have their own), for passing items and gold
+between your characters, with its own number of pages (**Options › Gameplay › Shared**). It's kept in
+`save/shared.stash` (`shared_hc.stash`), saved as soon as it changes. Not in multiplayer games.
+
 ### Sockets, gems and runes
 
 Weapons, shields, helms and body armor can drop with sockets (plain ones 1 in 8, magic ones 1 in 20; up to the
@@ -257,15 +266,21 @@ Drops are rolled the way the game words them, from its own tables:
 | Rare | Yellow | 1 in 20 | A made-up name (`RarePrefix.txt` + `RareSuffix.txt`: "Grim Bite") and 3 to 6 affixes (only the ones the game allows on rares, never two of the same kind) |
 | Unique | Gold | 1 in 100, when the item has a unique of the monster's level or below | One of `UniqueItems.txt`'s named items ("The Gnasher"), with its own picture and properties |
 | Set | Green | 1 in 50, when the item is a piece of a set of the monster's level or below | A piece of one of the game's sets (`SetItems.txt`: "Civerb's Ward"), with its own properties; wearing more pieces of the set adds the piece's bonuses and the set's (`Sets.txt`: two worn, three, ..., the whole set). The tooltip says how many you wear |
+| Crafted | Orange | Made in the cube (`cubemain.txt`'s crafting recipes: a magic item, a jewel, a rune and a perfect gem) | Named like a rare, the recipe's own magic and 1 to 4 random affixes (more at higher levels) |
 
 Affixes are picked as the game picks them: the item's type must suit them (`itype` / `etype`), their level can't be
 above the item's (the monster's level), and the more common ones (`frequency`) come up more. Only affixes whose every
 property the engine knows are used, so what an item says is what it does; uniques keep the properties the engine
-knows and leave out the rest (skills, charges, sockets).
+knows and leave out the rest.
 
 | Works | Shown, but doesn't do anything yet |
 |---|---|
-| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison over two seconds), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold, Magic Find (better drops from what you kill, with the game's diminishing returns for rare, set and unique), Increased Attack Speed and Faster Hit Recovery (quicker swing and get-hit animations, diminishing like the game's), Increased Chance of Blocking, Attacker Takes Damage (and Lightning Damage), **+skills** (All Skills, a class's skills, a skill tree's, one skill: they add to skills you have a point in, the skill tree shows the total in blue; "+N to Guided Arrow" on anyone's item gives it even without a point, but only to the class it belongs to), Maximum Durability, Indestructible, sockets on uniques, Regenerate Mana, Increase Maximum Mana, Defense and Maximum Damage based on character level, Damage and Attack Rating against Undead and Demons (`monstats.txt` lUndead / hUndead / demon), Crushing Blow (a quarter of what's left of a monster's life, an eighth for bosses and uniques), Deadly Strike, Ignore Target's Defense (not on bosses and uniques), Life and Mana after each Kill, Damage Taken Goes To Mana, Damage Reduced by % (at most 50), chance to cast a skill on striking or when struck (missiles, novas, area skills and curses, free, at the item's level), auras when equipped, Requirements -N% | light radius, magic damage reduced (properties the engine doesn't know at all, like charges, are left off uniques; affixes that have them don't roll) |
+| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison over two seconds), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold, Magic Find (better drops from what you kill, with the game's diminishing returns for rare, set and unique), Increased Attack Speed and Faster Hit Recovery (quicker swing and get-hit animations, diminishing like the game's), Increased Chance of Blocking, Attacker Takes Damage (and Lightning Damage), **+skills** (All Skills, a class's skills, a skill tree's, one skill: they add to skills you have a point in, the skill tree shows the total in blue; "+N to Guided Arrow" on anyone's item gives it even without a point, but only to the class it belongs to), Maximum Durability, Indestructible, sockets on uniques, Regenerate Mana, Increase Maximum Mana, Defense and Maximum Damage based on character level, Damage and Attack Rating against Undead and Demons (`monstats.txt` lUndead / hUndead / demon), Crushing Blow (a quarter of what's left of a monster's life, an eighth for bosses and uniques), Deadly Strike, Ignore Target's Defense (not on bosses and uniques), Life and Mana after each Kill, Damage Taken Goes To Mana, Damage Reduced by % (at most 50), chance to cast a skill on striking or when struck (missiles, novas, area skills and curses, free, at the item's level), auras when equipped, Requirements -N%, **charges** ("Level 3 Fire Bolt (12/20 Charges)": the skill goes on a mouse button, from the picker beside Attack, at the item's level; each use takes a charge instead of mana; repairing fills them, for a little more gold), Light Radius (the pool of light indoors and at dusk or night), Magic Damage Reduced (off each fire, cold and lightning hit, after resistance) | (properties the engine doesn't know at all are left off uniques; affixes that have them don't roll) |
+
+Uniques, set pieces and some magic affixes colour the item's picture in the inventory and on the ground, like the
+game (the item's `InvTrans` colour shift from `data/global/items/Palette`, and the colour from `invtransform` /
+`transformcolor`, a `colors.txt` code): Blinkbat's Form is dark red. What you wear is coloured on your figure too
+(the base's `Transform` shift), and the others see it in multiplayer.
 
 The name on the ground and the tooltip are in the quality's colour; the tooltip shows damage and defense with the
 item's own magic in (blue when it changed them), then the properties in blue. Saved with the character (after an
@@ -306,15 +321,21 @@ and an immune monster (100% or more) takes none of that kind. Life and mana stol
         Glacial Spike and Ice Blast's freeze, chill and poison over time.
     *   Weapon skills (Bash, Jab, Critical Strike, ...): the skill's attack rating and damage bonus on the next blow.
     *   Buffs and warcries (Shout, Battle Orders, Bone Armor that soaks up damage, Thorns), passives (Dodge, the
-        Amazon's and Barbarian's masteries), auras that pulse, curses (Weaken, Amplify Damage, ...), Teleport.
+        Amazon's and Barbarian's masteries), auras that pulse, curses (Weaken, Amplify Damage, ...), Teleport. Buffs,
+        auras and curses show their overlays on whoever has them (`states.txt` / `overlay.txt`: Frozen Armor's shards,
+        an aura's rings, the curse over a monster's head).
     *   Summons (Raise Skeleton, the Valkyrie, Hydra, ...): allies that follow you, fight what's near and run out when
         their skill says so.
     *   The Druid's shapes (Werewolf, Werebear: the wolf's or bear's pictures and the form's bonuses; cast it again to
         change back), Whirlwind (you spin to the spot, striking each monster on the way), Leap Attack, Charge and Dragon
         Flight (there in an instant, and the blow), Static Field (a quarter of each nearby monster's life), Telekinesis,
-        Psychic Hammer, Mind Blast, Revive (a corpse fights for you for three minutes).
-        Not yet: Attract, Bone Prison, Taunt, Double Throw; the Assassin's traps act like summons that fight. Skills that
-        aren't in say so and cost no mana.
+        Psychic Hammer, Mind Blast, Revive (a corpse fights for you for three minutes), Attract (the monster turns on its
+        own kind until the skill's time is up, then it's a monster again), Bone Prison (eight bone walls round the
+        monster), Taunt (it comes for you, its damage down), Double Throw (both throwing weapons at once).
+    *   The Assassin's traps (Charged Bolt, Lightning, Wake of Fire, Inferno and Death Sentry): stay where they're put,
+        aren't attacked, and fire their missile at the nearest monster once a second until their shots (the skill's) run
+        out.
+        Skills that aren't in say so and cost no mana.
 
 ## Town folk
 
@@ -335,7 +356,7 @@ Click one of the town folk and you walk up to them; a box lists what they do:
     putting an item from the mouse on the store, or right clicking it in the inventory: what they pay and charge is
     `npc.txt`'s (with its most they'll pay at each difficulty), and what you sell joins their wares. Their stock is
     kept while the game lasts. Walking away, closing the inventory or the store's close button ends it.
-*   **Gamble** (Gheed, Elzix, Alkor, Jamella, Nihlathak, and Anya once she's back): the store's screen with plain-looking items from `gamble.txt`
+*   **Gamble** (Gheed, Elzix, Alkor, Jamella, Nihlathak until he leaves for the Halls of Vaught once Anya is back, then Anya): the store's screen with plain-looking items from `gamble.txt`
     (the ones up to about your level; rings and amulets always), at their gamble price (`misc.txt`, `armor.txt` and
     `weapons.txt` "gamble cost", times `npc.txt`'s sell mult). What you buy turns out magic, or rare (1 in 10), set (1
     in 500) or unique (1 in 1,000), its item level within five of yours; the message says what you got. New items each
@@ -370,7 +391,7 @@ waiting, gold when done. Each difficulty has its own. What's in:
 | Den of Evil | every monster in the Den is dead (it counts down the last five) | Akara: a skill point |
 | Sisters' Burial Grounds | Blood Raven is dead (she's put in the Burial Grounds) | Kashya: a hireling, free |
 | Tools of the Trade | the Smith in the Barracks is dead | Charsi: imbues the plain weapon in your hand (or your body armor) with rare magic |
-| The Search for Cain | you reach Tristram | Akara: a magic ring |
+| The Search for Cain | you reach Tristram | Akara: a magic ring; Deckard Cain then waits in the Rogue Encampment (and identifies items) |
 | The Forgotten Tower | the Countess is dead (put in the Tower Cellar's last level) | her own treasure class (runes) |
 | Sisters to the Slaughter, Radament's Lair (Atma: a skill point), Arcane Sanctuary, The Summoner, The Seven Tombs | the boss is dead, or you're there | |
 | Lam Esen's Tome | you reach the Ruined Temple | Alkor: 5 stat points |
@@ -401,8 +422,9 @@ the stash) and **Transmute**, which makes whatever recipe of the game's (`cubema
 quest items, three gems or runes into the next grade (with a gem for the higher runes), potions, three rings into an
 amulet (and back), rerolling a magic item with three perfect gems, magic weapons with a socket from three gems, the
 prismatic amulet and garnet / cobalt / coral / jade rings, repairing with a rune, unsocketing, unique and rare weapons
-and armor made exceptional or elite (their magic kept). Recipes that need what this engine doesn't have (crafted items,
-low and superior quality, the Pandemonium portals) aren't there. **The cow level**: Wirt's body in Tristram gives his leg; transmute it with a Tome of Town Portal
+and armor made exceptional or elite (their magic kept), **crafted items** (Hit Power, Blood, Caster and Safety: the
+magic item can be its exceptional or elite version too). Recipes that need what this engine doesn't have (low and
+superior quality, the Pandemonium portals) aren't there. **The cow level**: Wirt's body in Tristram gives his leg; transmute it with a Tome of Town Portal
 in the Rogue Encampment, once Baal is beaten on that difficulty, and you're taken to the Moo Moo Farm (Hell Bovines and
 the Cow King). What's inside is kept with the character; any cube you carry opens it.
 In multiplayer games bosses that aren't in the presets aren't put there yet.
@@ -428,7 +450,7 @@ players and items. Under it are your life, mana, gold and where you are, and the
 | `g` | pick up the nearest item |
 | `1`-`4` | drink from the belt; in someone's menu, the choice with that number |
 | `t` | go back to town |
-| `i` | your items: a letter picks one, then `w` wears it, `u` uses it (potions), `x` drops it, `s` sells it (while a store is open); `i` or Esc goes back to the map |
+| `i` | your items: a letter picks one, then `w` wears it, `u` uses it (potions), `x` drops it, `s` sells it (while a store is open), `p` puts it in the stash (in town), `b` in the Horadric Cube. In town the stash is listed too (`A`-`Z` takes an item out), and the cube's inside when you carry it (`1`-`9` takes one out, `0` transmutes). `i` or Esc goes back to the map |
 | `Q` | save and quit |
 
 **Trade** or **Gamble** in someone's menu shows their store as a list: a letter buys that item (a gamble turns out

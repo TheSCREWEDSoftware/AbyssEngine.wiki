@@ -77,7 +77,10 @@ and sprint ([Free Roam](Testing-Grounds-and-Free-Roam#in-single-player-and-multi
 *   **Skills**: the others see your missiles, novas and the spots your area skills land on, coming from where you
     stand. The damage is yours to do: their copies only show it (a bolt bursts on the first monster it reaches).
     Monsters' arrows and spells are seen by everyone on the map and hurt whoever they reach; hirelings' arrows are seen
-    too. Buffs, auras, curses and summons (and the Druid's shapes) aren't shown to the others yet.
+    too, and so is a Druid in a shape (in their looks). Your summons and hireling are seen by the others on the map
+    (sent five times a second: where they are and what they're doing; the fighting is yours), and so are your buffs and
+    aura (their overlays on your figure). Curses land on everyone's copies of the monsters (the map's owner's do the
+    work: Amplify Damage, Weaken, ...), with their overlays.
 *   **What you wear** shows on your figure for the others, and changes as you change it.
 *   **The same map for everyone**: an act's joined-up outdoors is always built from its town outwards, whichever area
     you come into it by, so everyone in it sees everyone else where they are (it used to depend on where you came in,
@@ -105,6 +108,7 @@ The Host tab (remembered in `host.ini`) and a dedicated server's `server/server.
 | Lowest / highest level | `LevelMin`, `LevelMax` | Diablo II's level range |
 | PvP | `PvP` | Players can hurt each other outside town (D1's friendly fire, D2's hostile) |
 | Inventory pages | `InventoryPages` | 1 to 255 |
+| Stash pages | `StashPages` | 1 to 255 (the shared stash isn't used in multiplayer) |
 | Port | `Port` | TCP, 4000 by default (Diablo II's own). To play over the internet the host opens it on their router |
 | World seed | `Seed` | Empty / 0: a new world each game. Everyone gets the same world |
 | Show on the local network | `LAN` | Answers LAN searches (UDP port 4001) |
