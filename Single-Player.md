@@ -14,8 +14,14 @@ between sessions, gain experience and levels, carry, wear and drop items and lea
 | Arrow keys, mouse wheel | Move through the list, scroll when there are more than eight |
 | **Exit** / **Esc** | Back to the main menu |
 
-Each character stands in their slot with their name, level and class, and "Expansion Character", "Hardcore" or
-"Dead".
+Each character stands in their slot, in what they wear, with their name, level and class, and "Expansion
+Character", "Hardcore" or "Dead".
+
+**Difficulty**: once a character has finished Normal (Diablo dead, or Baal for expansion characters: Terror's End or
+Eve of Destruction done) playing asks **Normal** or **Nightmare**, and after Nightmare **Hell** too (Esc goes back).
+Monsters use the game's Nightmare and Hell numbers (`monstats.txt`'s (N) and (H) columns and `MonLvl.txt`), quests
+start again for each difficulty, merchants sell better things, and your resistances take the game's penalty (-40 in
+Nightmare, -100 in Hell). The difficulty shows at the top of the screen.
 
 ## Creating a character
 
@@ -119,8 +125,28 @@ the left skill, a spot for dropping items on the ground (between the skills), th
     out and you walk until it's back to a tenth.
 *   **Life** doesn't come back by itself: drink a healing potion (it heals over a few seconds, like the game's: a
     Lesser Healing Potion gives 30 life over 8 seconds), or go to town, which fills life and mana up.
-*   **Dying**: you wake up in the act's town after 3 seconds with full life. **Hardcore** characters die for good: they
-    stay in the list as "Dead" and can't be played.
+*   **Dying**: you wake up in the act's town after 3 seconds with full life, having lost some of the experience towards
+    your next level (5% of it on Normal, 10% in Nightmare, 15% in Hell; never a level) and some of your gold (10%, 15%,
+    20%). What you wear and what's in your belt stay on your **corpse** where you fell: walk back to it and you take it
+    all back (into the inventory or at your feet if you've put on other things since). Saving and exiting before you get
+    there gives it back to you next time. **Hardcore** characters die for good: they stay in the list as "Dead" and can't
+    be played.
+
+### Monsters
+
+*   **Levels**: in a game, monsters are as strong as the area they're in, the expansion's way (`Levels.txt` MonLvl for
+    the difficulty, with `MonLvl.txt`'s life, damage, defense, to-hit and experience for that level); bosses and town
+    folk keep their own.
+*   **Champions and uniques**: about one pack in ten is special. Champions (named in blue) have three times the life,
+    hit harder and faster and drop better (`TreasureClass2`). A unique (gold, named the game's way from
+    `UniquePrefix.txt`, `UniqueSuffix.txt` and `UniqueAppellation.txt`: "Bane Burn the Sharp") has four times the life,
+    hits harder, has one of the game's powers (extra strong, extra fast, stone skin, or fire, cold or lightning
+    enchanted) and comes with its minions; it drops from `TreasureClass3`. The super uniques the area presets place
+    (Bishibosh, Rakanishu, Griswold, ...) are named and tough too, with their own treasure (`SuperUniques.txt`).
+*   **What they do**: archers (`monstats.txt` MissA1: the Dark Wood's corrupt archers, skeleton archers) stand back and
+    shoot, stepping away when you get close; casters throw their spells now and then (Skill1/Skill2 with a missile: the
+    Fallen Shamans' fire, Andariel's poison, Mephisto's bolts, novas round them), at the spell's own damage; the Fallen
+    scatter for a moment when one of them dies near them; and a pack comes all together once one of it has seen you.
 *   **Waypoints**: you start knowing the Rogue Encampment's. Click a waypoint to light it up ("Waypoint found."); it
     then shows in the waypoint list (V in town or next to a waypoint), and travelling to it puts you next to it. Found
     waypoints are kept with the character.
@@ -164,7 +190,8 @@ page number under the grid, next to the gold). The square button in its bottom c
 ### The stash
 
 Each town's stash (the chest by the camp) opens your stash on the left, with the inventory on the right: a 6 x 8 grid
-(the expansion's big stash, `inventory.txt`'s "Big Bank Page 1"). Items move between the two with the mouse like in
+(the expansion's big stash, `inventory.txt`'s "Big Bank Page 1"; classic characters have the original 6 x 4 bank,
+"Bank Page 1", in its own panel). Items move between the two with the mouse like in
 the inventory. Gold too: at the stash the inventory's coin button puts gold in (up to "Gold Max": 50,000 for each ten
 levels), and the stash's own coin button takes it out (no more than you can carry). Walking away, closing the
 inventory or opening the character screen closes it. The stash is kept with the character.
@@ -178,6 +205,22 @@ damage in a weapon, life in a helm or armor, fire resistance in a shield), a jew
 its sockets and what's in them ("Socketed (3)"). Fill a plain item's sockets with the runes of a runeword in their order
 (`Runes.txt`, for the item types it allows) and it becomes that runeword: the gold name ("Ancients' Pledge") and its
 magic. What's in a socket stays there.
+
+### Durability and identifying
+
+*   **Durability**: weapons and armor wear down (`weapons.txt` / `armor.txt` "durability"; stacks like javelins and what
+    the table says lasts don't). A weapon loses a point now and then from blows that land, armor from blows taken (a
+    random worn piece). The tooltip shows "Durability: 12 of 24" (red when it's low); the game warns when something is
+    about to break. At 0 it's **broken**: tinted red, and it does nothing (a broken weapon fights like bare hands, broken
+    armor gives no defense or magic) until it's repaired.
+*   **Repair**: the blacksmiths (Charsi, Fara, Hratli, Halbu, Larzuk) have **Repair everything** in their menu, with
+    the price: each item's worth times the part worn away times `npc.txt`'s "rep mult". It covers what you wear and
+    what you carry.
+*   **Unidentified**: magic, rare, set and unique items found on the ground come unidentified: the base's name in the
+    quality's colour and "Unidentified" in red, and their magic does nothing yet (the base's damage and defense do).
+    Identify them by **right clicking a Scroll of Identify** (or a Tome, which uses a charge) and then clicking the item
+    (a "?" by the mouse until you do; any other click puts it away), or at **Deckard Cain** (**Identify Items**: all of
+    them, for nothing; he's in the towns from Act 2 on). What merchants sell and what you gamble is identified already.
 
 ### On the ground
 
@@ -222,11 +265,17 @@ knows and leave out the rest (skills, charges, sockets).
 
 | Works | Shown, but doesn't do anything yet |
 |---|---|
-| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison all at once for now), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold | Magic Find, attack speed, hit recovery, block, light radius, thorns, magic damage reduced |
+| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison over two seconds), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold, Magic Find (better drops from what you kill, with the game's diminishing returns for rare, set and unique), Increased Attack Speed and Faster Hit Recovery (quicker swing and get-hit animations, diminishing like the game's), Increased Chance of Blocking, Attacker Takes Damage (and Lightning Damage), **+skills** (All Skills, a class's skills, a skill tree's, one skill: they add to skills you have a point in, the skill tree shows the total in blue; "+N to Guided Arrow" on anyone's item gives it even without a point, but only to the class it belongs to), Maximum Durability, Indestructible, sockets on uniques, Regenerate Mana, Increase Maximum Mana, Defense and Maximum Damage based on character level, Damage and Attack Rating against Undead and Demons (`monstats.txt` lUndead / hUndead / demon), Crushing Blow (a quarter of what's left of a monster's life, an eighth for bosses and uniques), Deadly Strike, Ignore Target's Defense (not on bosses and uniques), Life and Mana after each Kill, Damage Taken Goes To Mana, Damage Reduced by % (at most 50), chance to cast a skill on striking or when struck (missiles, novas, area skills and curses, free, at the item's level), auras when equipped, Requirements -N% | light radius, magic damage reduced (properties the engine doesn't know at all, like charges, are left off uniques; affixes that have them don't roll) |
 
 The name on the ground and the tooltip are in the quality's colour; the tooltip shows damage and defense with the
 item's own magic in (blue when it changed them), then the properties in blue. Saved with the character (after an
 item's other numbers, so older builds still read the save, as plain items).
+
+### Blocking
+
+With a shield, some blows and missiles are blocked (no damage, the game's block sounds): the shield's block plus the
+class's (`charstats.txt` BlockFactor) plus Increased Chance of Blocking and skills, times (dexterity - 15) over twice
+your level, at most 75%, like the game. A broken shield doesn't block.
 
 ### Resistances
 
@@ -260,12 +309,23 @@ and an immune monster (100% or more) takes none of that kind. Life and mana stol
         Amazon's and Barbarian's masteries), auras that pulse, curses (Weaken, Amplify Damage, ...), Teleport.
     *   Summons (Raise Skeleton, the Valkyrie, Hydra, ...): allies that follow you, fight what's near and run out when
         their skill says so.
-        Not yet: the Druid's and Assassin's shapes and traps, Whirlwind and leaps, some rarer skills (they say so).
+    *   The Druid's shapes (Werewolf, Werebear: the wolf's or bear's pictures and the form's bonuses; cast it again to
+        change back), Whirlwind (you spin to the spot, striking each monster on the way), Leap Attack, Charge and Dragon
+        Flight (there in an instant, and the blow), Static Field (a quarter of each nearby monster's life), Telekinesis,
+        Psychic Hammer, Mind Blast, Revive (a corpse fights for you for three minutes).
+        Not yet: Attract, Bone Prison, Taunt, Double Throw; the Assassin's traps act like summons that fight. Skills that
+        aren't in say so and cost no mana.
 
 ## Town folk
 
 Click one of the town folk and you walk up to them; a box lists what they do:
 
+*   **Talk**: walking up, they greet you (their speech); **Talk** has them say their introduction the first time in a
+    game (the one for your class when they have it), then what they know about this act's quests (the giver's first
+    words, "your task is not complete...", and once it's done, their thanks; each once a game), then gossip. The words
+    roll up in a box at the top as they're spoken (the game's texts and speech: `AkaraIntroGossip1`, `A1Q1InitAkara`,
+    `akara_act1_intro`, ...); a click or walking away ends it. The speech needs `d2speech.mpq` (and `d2xtalk.mpq` for
+    Act 5); without it they talk in text only.
 *   **Healers** (Akara, Fara, Ormus, Jamella, Malah) heal your life, mana and stamina (and cure poison) as you come to
     them, the game's way.
 *   **Trade** opens their store on the left, with the inventory on the right: tabs for armor, weapons and the rest, what
@@ -275,15 +335,109 @@ Click one of the town folk and you walk up to them; a box lists what they do:
     putting an item from the mouse on the store, or right clicking it in the inventory: what they pay and charge is
     `npc.txt`'s (with its most they'll pay at each difficulty), and what you sell joins their wares. Their stock is
     kept while the game lasts. Walking away, closing the inventory or the store's close button ends it.
+*   **Gamble** (Gheed, Elzix, Alkor, Jamella, Nihlathak, and Anya once she's back): the store's screen with plain-looking items from `gamble.txt`
+    (the ones up to about your level; rings and amulets always), at their gamble price (`misc.txt`, `armor.txt` and
+    `weapons.txt` "gamble cost", times `npc.txt`'s sell mult). What you buy turns out magic, or rare (1 in 10), set (1
+    in 500) or unique (1 in 1,000), its item level within five of yours; the message says what you got. New items each
+    time you choose Gamble. Once you're past their level, exceptional and elite versions come up too.
+*   **Repair** (the blacksmiths) and **Identify Items** (Deckard Cain): see [Durability and
+    identifying](#durability-and-identifying).
 *   **Travel**: Warriv takes you between the Rogue Encampment and Lut Gholein, Meshif between Lut Gholein and the Kurast
     Docks, Tyrael from the Pandemonium Fortress to Harrogath. The town's waypoint is yours from then on.
+*   Hratli (the Kurast Docks) and Larzuk (Harrogath), whom the game places by its own code rather than the town's map,
+    stand near Asheara and Malah; Anya joins Harrogath's folk once you've rescued her (Prison of Ice).
 *   **Hire** (Kashya, Greiz, Asheara, Qual-Kehk): five of the act's hirelings from `hireling.txt` (their kind, a level
     about yours, the price). Your hireling follows you everywhere, fights what's near (Rogue Scouts shoot fire or cold
     arrows from afar), shows top left with their life, gets a level as you get yours (staying a level or so behind),
     and is saved with you. Hiring another sends the first away. When they die, **Resurrect** brings them back for
-    gold.
+    gold. Their skills are `hireling.txt`'s: the Desert Mercenaries' auras (Prayer, Defiance, Blessed Aim, Thorns, Holy
+    Freeze, Might) work on you while they're alive and near, at their level; the Eastern Sorcerers cast their spells
+    (Fire Ball, Inferno, Glacial Spike, Ice Blast, Charged Bolt, Lightning). Click their portrait (top left) for their
+    screen (the game's own, with the inventory beside it): put a helm, body armor and a weapon of their kind on them
+    (bows for the Rogues, polearms and spears for the Desert Mercenaries, swords for the Eastern Sorcerers and the
+    Barbarians; the sorcerers take a shield too), if they meet its requirements (their strength and dexterity grow with
+    their level). The weapon's damage, the armor's defense and the magic's life and resistances become theirs; it's
+    saved with you, and comes back to you if you hire someone else. Their numbers show below.
+
+## Quests
+
+**Q** (or the mini panel's Quest Log) shows the quests on the left, act by act, with the game's names and steps from
+its string tables ("Den of Evil: Kill all the monsters in the Den"): white while open, green when there's a reward
+waiting, gold when done. Each difficulty has its own. What's in:
+
+| Quest | Done when | Reward |
+|---|---|---|
+| Den of Evil | every monster in the Den is dead (it counts down the last five) | Akara: a skill point |
+| Sisters' Burial Grounds | Blood Raven is dead (she's put in the Burial Grounds) | Kashya: a hireling, free |
+| Tools of the Trade | the Smith in the Barracks is dead | Charsi: imbues the plain weapon in your hand (or your body armor) with rare magic |
+| The Search for Cain | you reach Tristram | Akara: a magic ring |
+| The Forgotten Tower | the Countess is dead (put in the Tower Cellar's last level) | her own treasure class (runes) |
+| Sisters to the Slaughter, Radament's Lair (Atma: a skill point), Arcane Sanctuary, The Summoner, The Seven Tombs | the boss is dead, or you're there | |
+| Lam Esen's Tome | you reach the Ruined Temple | Alkor: 5 stat points |
+| The Guardian, Terror's End, Hell's Forge | Mephisto, Diablo, Hephasto dead (Diablo and Hephasto are put in their areas) | |
+| The Fallen Angel | Izual is dead (put in the Plains of Despair) | Tyrael: 2 skill points |
+| Siege on Harrogath | Shenk the Overseer is dead (put in the Bloody Foothills) | Qual-Kehk: sockets in the plain weapon in your hand (or your body armor) |
+| Prison of Ice | you reach the Frozen River | Malah: +10 to all resistances for good |
+| Betrayal of Harrogath, Eve of Destruction | Nihlathak, Baal dead | |
+| The Horadric Staff | the Horadric Cube (its chest in the Halls of the Dead), the Staff of Kings (its chest in the Maggot Lair) and the Amulet of the Viper put together in the cube, and the staff put in the orifice in Tal Rasha's true tomb | |
+| Tainted Sun | you use the altar in the Claw Viper Temple (it gives the Amulet of the Viper) | |
+| Khalim's Will | his Eye (Spider Cavern), Brain (Flayer Dungeon) and Heart (the Sewers) from their chests and his Flail from the High Council, put together in the cube; it smashes the Compelling Orb in Travincal | |
+| The Golden Bird | a unique monster in Act 3 drops the Jade Figurine; Meshif turns it into the Golden Bird | Alkor: +20 life for good |
+| The Blackened Temple | the three of the High Council (super uniques) dead in one game | |
+| The Blade of the Old Religion | you use the Gidbinn's altar in the Flayer Jungle (it gives the Gidbinn) | Ormus, for the Gidbinn: a magic ring |
+| Rescue on Mount Arreat | the five prison doors in the Frigid Highlands broken (fifteen soldiers freed) | Qual-Kehk: the runes Ral, Ort and Tal, and a hireling free |
+| Rite of Passage | the Ancients (called at the Altar of the Heavens on Arreat Summit) beaten | experience: the rest of the way to your next level and half as much again |
+
+Go back to whoever rewards a quest and their menu has the reward ("Quest: Den of Evil"). Objects the engine's
+version of an area leaves out (the temple's altar, the Staff of Kings' chest, the Compelling Orb, the prisons) are put
+somewhere far from where you come in. Every one of the game's quests is in, though the scripted parts are simpler than
+the game's (no cut-scenes, the Ancients are called once a game, the prison doors don't need the soldiers to follow
+you).
+
+### The Horadric Cube
+
+Right click the cube in the inventory and it opens on the left: a 3 x 4 inside (items go in and out with the mouse, like
+the stash) and **Transmute**, which makes whatever recipe of the game's (`cubemain.txt`) is exactly what's inside: the
+quest items, three gems or runes into the next grade (with a gem for the higher runes), potions, three rings into an
+amulet (and back), rerolling a magic item with three perfect gems, magic weapons with a socket from three gems, the
+prismatic amulet and garnet / cobalt / coral / jade rings, repairing with a rune, unsocketing, unique and rare weapons
+and armor made exceptional or elite (their magic kept). Recipes that need what this engine doesn't have (crafted items,
+low and superior quality, the Pandemonium portals) aren't there. **The cow level**: Wirt's body in Tristram gives his leg; transmute it with a Tome of Town Portal
+in the Rogue Encampment, once Baal is beaten on that difficulty, and you're taken to the Moo Moo Farm (Hell Bovines and
+the Cow King). What's inside is kept with the character; any cube you carry opens it.
+In multiplayer games bosses that aren't in the presets aren't put there yet.
+
+## Text mode
+
+`AbyssEngine --text` plays Single Player in a terminal, drawn with letters instead of pictures: no window and no sound.
+
+    AbyssEngine --text                 the character played last
+    AbyssEngine --text Texty           a saved character by name, or a new one called Texty
+    AbyssEngine --text Texty --class 1 a new one of that class: 0 Amazon, 1 Sorceress, 2 Necromancer, 3 Paladin,
+                                       4 Barbarian (the default), 5 Druid, 6 Assassin
+
+The map is around you, `@` in the middle: `#` walls, `.` ground, letters for monsters (red), town folk (yellow), other
+players and items. Under it are your life, mana, gold and where you are, and the last thing that happened.
+
+| Key | |
+|-----|---|
+| `w` `a` `s` `d` (or the arrow keys), `q` `e` `z` `c` | walk (the last four go diagonally) |
+| `f` | fight the nearest monster |
+| `r` / `l` | cast the right / left skill at the nearest monster |
+| `u` | use what's next to you: talk to someone, open a chest or door, take a waypoint |
+| `g` | pick up the nearest item |
+| `1`-`4` | drink from the belt; in someone's menu, the choice with that number |
+| `t` | go back to town |
+| `i` | your items: a letter picks one, then `w` wears it, `u` uses it (potions), `x` drops it, `s` sells it (while a store is open); `i` or Esc goes back to the map |
+| `Q` | save and quit |
+
+**Trade** or **Gamble** in someone's menu shows their store as a list: a letter buys that item (a gamble turns out
+what it is), `i` shows your items to sell from, Esc leaves.
+
+It's the same game underneath (saves, levels, items and quests are shared with the normal game); the screen is drawn
+ten times a second. It still reads the game's MPQs, pictures included, because the engine loads them as it goes.
 
 ## Not yet
 
-Some skills (see above), quests, NPC dialogue, difficulty levels. Each game has its own random world seed: the
+Some skills (see above), the quests above that need quest items, NPC dialogue. Each game has its own random world seed: the
 areas keep their layout while you play.
