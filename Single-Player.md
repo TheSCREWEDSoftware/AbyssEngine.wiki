@@ -1,7 +1,7 @@
 # Single Player
 
 **Main menu › Single Player** opens the character list. This is the start of the real game: characters are kept
-between sessions, gain experience and levels, carry and wear items and learn skills. There's no casting, no drops
+between sessions, gain experience and levels, carry, wear and drop items and learn skills. There's no casting, no magic items
 and no quests yet (see [Feature Status](Feature-Status)).
 
 ## Character list
@@ -89,7 +89,9 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 | Use belt 4 | - | `4` | - | Drink what's in belt slot 4 |
 | Character screen | - | `A`, `C` | - | - |
 | Inventory | - | `B`, `I` | - | Single Player: the inventory (items, what you wear) |
+| Party screen | - | `P` | - | Multiplayer: who's in the game; invite them to your party, accept, or leave |
 | Clear screen | - | `Space` | - | Close the open screens and panels |
+| Show items | - | `Left Alt` | - | Show the names of items on the ground while held |
 | Waypoint / places | - | `V` | - | Travel by waypoint (in town or next to one); Free Roam: the Places list |
 | Back to town | - | `Home` | - | Single Player: back to the act's town |
 | Automap | - | `Tab` | - | Show or hide the map of the explored area |
@@ -131,7 +133,7 @@ page number under the grid, next to the gold). The square button in its bottom c
 
 *   **Click** an item to pick it up; it follows the mouse. **Click** again to put it down: in the grid (a green patch
     shows where), or in a slot it suits. Putting it on another item swaps them. Close the inventory with an item on the
-    mouse and it goes back where it came from (there's no dropping items on the ground yet).
+    mouse and it goes back where it came from (or anywhere it fits; with no room at all it stays on the mouse).
 *   **Picking up what you wear**: **Classic** (the game's way) takes it off at once; **Modern** (Options › Gameplay ›
     Worn gear) leaves it worn, faded in its slot, until you put it in the grid or another slot.
 *   **Wearing**: an item goes only where it suits (a helm on the head, a shield in a hand, ...) and only if you meet its
@@ -143,7 +145,64 @@ page number under the grid, next to the gold). The square button in its bottom c
     one row of four; a sash two rows, a belt three, a girdle four. **Shift + click** a potion in the grid to put it in
     the belt; **right click** a potion (in the grid or the belt) to drink it.
 *   Everything is saved with the character: the grid, what's worn, the belt and gold. Characters saved before items
-    existed get their class's starting items.
+    existed get their class's starting items. An item on the mouse is saved where it came from.
+
+### On the ground
+
+*   **Dropping**: with an item on the mouse, **click anywhere in the world** (or the Modern panel's drop spot between
+    the skills). It flips out at your feet, onto the nearest free spot, with the game's picture and sounds. Modern
+    pick-up: a worn item comes off as it's dropped.
+*   **Names**: point at an item to see its name; hold **Show items** (**Left Alt**) to see every name around (they stack
+    up when they'd overlap). Click a name or the item itself.
+*   **Picking up**: click it and you walk over and pick it up: potions into the belt if there's room, the rest into the
+    inventory ("There's no room for that" when it's full). With the inventory open it goes onto the mouse instead.
+    Modern movement picks up only what's in reach.
+*   Like the game, what's on the ground stays there while the game lasts (each area keeps its own), and is gone when you
+    leave the game. In multiplayer everyone sees what's dropped, and the first to get to an item has it.
+
+### Drops and gold
+
+*   **Monsters drop things** when they die, the game's way: each names a treasure class (`monstats.txt`
+    TreasureClass1, e.g. "Act 1 H2H A") and `TreasureClassEx.txt` says what it picks, maybe nothing: gold, potions,
+    scrolls, keys, arrows, weapons and armor of about the monster's level (the game's own "weap3", "armo6" groups,
+    from the items' levels). Up to six things a monster. Weapons, armor, rings, amulets and jewels can come out
+    [magic, rare or unique](#magic-rare-and-unique-items); gems drop but don't do anything yet.
+*   **Chests, caskets, urns, barrels, crates, corpses and racks** drop the act's chest treasure ("Act 1 Chest A") when
+    opened.
+*   **Gold** shows as "35 Gold" on the ground and goes straight to your gold when picked up; you can carry 10,000 a
+    level ("You can't carry any more gold"). Extra Gold on what you wear adds to it.
+
+### Magic, rare and unique items
+
+Drops are rolled the way the game words them, from its own tables:
+
+| Quality | Colour | How often | What it has |
+|---|---|---|---|
+| Magic | Blue | 1 in 4 weapons and armor; rings, amulets and jewels always (at least) | A prefix and/or a suffix from `MagicPrefix.txt` / `MagicSuffix.txt` ("Jagged Hand Axe of the Fox") |
+| Rare | Yellow | 1 in 20 | A made-up name (`RarePrefix.txt` + `RareSuffix.txt`: "Grim Bite") and 3 to 6 affixes (only the ones the game allows on rares, never two of the same kind) |
+| Unique | Gold | 1 in 100, when the item has a unique of the monster's level or below | One of `UniqueItems.txt`'s named items ("The Gnasher"), with its own picture and properties |
+
+Affixes are picked as the game picks them: the item's type must suit them (`itype` / `etype`), their level can't be
+above the item's (the monster's level), and the more common ones (`frequency`) come up more. Only affixes whose every
+property the engine knows are used, so what an item says is what it does; uniques keep the properties the engine
+knows and leave out the rest (skills, charges, sockets).
+
+| Works | Shown, but doesn't do anything yet |
+|---|---|
+| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison all at once for now), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold | Magic Find, attack speed, hit recovery, block, light radius, thorns, magic damage reduced |
+
+The name on the ground and the tooltip are in the quality's colour; the tooltip shows damage and defense with the
+item's own magic in (blue when it changed them), then the properties in blue. Saved with the character (after an
+item's other numbers, so older builds still read the save, as plain items).
+
+### Resistances
+
+The character screen shows Fire, Cold, Lightning and Poison resistance (blue when boosted, red below 0): what's worn
+(each resistance, and All Resistances), at most 75%, less the difficulty's penalty in a multiplayer game (Nightmare 40,
+Hell 100, like the game). Monsters whose first attack has fire, cold, lightning or poison in it (`monstats.txt` El1,
+e.g. Andariel's poison) hit with that too, less your resistance. Monsters resist too (`monstats.txt` ResDm, ResFi,
+ResCo, ResLi, ResPo, the difficulty's own in multiplayer): your physical and elemental damage are each cut by theirs,
+and an immune monster (100% or more) takes none of that kind. Life and mana stolen come from the physical part.
 
 ## Skills
 
@@ -160,6 +219,6 @@ page number under the grid, next to the gold). The square button in its bottom c
 
 ## Not yet
 
-Casting skills, magic items, drops and picking things up, gold from monsters, the stash, quests, NPC dialogue and
+Casting skills, magic items, the stash, quests, NPC dialogue and
 trading, hirelings, items shown on the character, difficulty levels. Each game has its own random world seed: the
 areas keep their layout while you play.
