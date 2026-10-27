@@ -1,8 +1,7 @@
 # Single Player
 
 **Main menu › Single Player** opens the character list. This is the start of the real game: characters are kept
-between sessions, gain experience and levels, carry, wear and drop items and learn skills. There's no casting, no magic items
-and no quests yet (see [Feature Status](Feature-Status)).
+between sessions, gain experience and levels, carry, wear and drop items and learn and cast skills. There are no quests yet (see [Feature Status](Feature-Status)).
 
 ## Character list
 
@@ -83,7 +82,7 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 | Run (hold) | - | `Left Ctrl` | - | Run (or walk, when running is on) while held |
 | Stand still | - | `Left Shift`, `Right Shift` | - | Attack without walking; clicks don't move you |
 | Attack | - | `E` | `Pad Button 1 (Left)` | Modern and Combined movement: attack what's under the mouse, or the nearest monster |
-| Right skill / drop monster | `Mouse Right` | - | - | Free Roam: drop the selected monster; Single Player: the right skill (casting isn't in yet) |
+| Right skill / drop monster | `Mouse Right` | - | - | Free Roam: drop the selected monster; Single Player: the right skill, cast where the cursor is (held: again and again) |
 | Skill tree | - | `T` | - | Single Player: the skill tree (spend skill points) |
 | Use belt 1 | - | `1` | - | Drink what's in belt slot 1 |
 | Use belt 2 | - | `2` | - | Drink what's in belt slot 2 |
@@ -153,8 +152,32 @@ page number under the grid, next to the gold). The square button in its bottom c
 *   **The belt**: potions and scrolls, its bottom row on the control panel (keys **1**-**4**). Without a belt it holds
     one row of four; a sash two rows, a belt three, a girdle four. **Shift + click** a potion in the grid to put it in
     the belt; **right click** a potion (in the grid or the belt) to drink it.
-*   Everything is saved with the character: the grid, what's worn, the belt and gold. Characters saved before items
-    existed get their class's starting items. An item on the mouse is saved where it came from.
+*   **On the character**: what you wear shows on your figure, the game's way: the helm, light, medium or heavy body
+    armor (its arms, legs and shoulders from `armor.txt`), the weapon in hand (with that weapon's animations: a bow is
+    held in the left hand, a staff in both, a Barbarian's sword in both when there's no shield) and the shield. The
+    character list shows it too, and in multiplayer the others see it.
+*   **Gold**: the coin button left of your gold drops some at your feet (it asks how much: type it, or the mouse wheel and
+    the arrow keys; Enter drops it).
+*   Everything is saved with the character: the grid, what's worn, the belt, the stash and gold. Characters saved
+    before items existed get their class's starting items. An item on the mouse is saved where it came from.
+
+### The stash
+
+Each town's stash (the chest by the camp) opens your stash on the left, with the inventory on the right: a 6 x 8 grid
+(the expansion's big stash, `inventory.txt`'s "Big Bank Page 1"). Items move between the two with the mouse like in
+the inventory. Gold too: at the stash the inventory's coin button puts gold in (up to "Gold Max": 50,000 for each ten
+levels), and the stash's own coin button takes it out (no more than you can carry). Walking away, closing the
+inventory or opening the character screen closes it. The stash is kept with the character.
+
+### Sockets, gems and runes
+
+Weapons, shields, helms and body armor can drop with sockets (plain ones 1 in 8, magic ones 1 in 20; up to the
+item's `gemsockets`, fewer below item level 26 and 40). Put a gem, rune or jewel on such an item, in the grid or worn,
+and it goes into the next empty socket: a gem or rune adds its magic for that kind of item (`gems.txt`: a ruby is fire
+damage in a weapon, life in a helm or armor, fire resistance in a shield), a jewel its own. Point at the item to see
+its sockets and what's in them ("Socketed (3)"). Fill a plain item's sockets with the runes of a runeword in their order
+(`Runes.txt`, for the item types it allows) and it becomes that runeword: the gold name ("Ancients' Pledge") and its
+magic. What's in a socket stays there.
 
 ### On the ground
 
@@ -175,7 +198,7 @@ page number under the grid, next to the gold). The square button in its bottom c
     TreasureClass1, e.g. "Act 1 H2H A") and `TreasureClassEx.txt` says what it picks, maybe nothing: gold, potions,
     scrolls, keys, arrows, weapons and armor of about the monster's level (the game's own "weap3", "armo6" groups,
     from the items' levels). Up to six things a monster. Weapons, armor, rings, amulets and jewels can come out
-    [magic, rare or unique](#magic-rare-and-unique-items); gems drop but don't do anything yet.
+    [magic, rare or unique](#magic-rare-and-unique-items), some with [sockets](#sockets-gems-and-runes).
 *   **Chests, caskets, urns, barrels, crates, corpses and racks** drop the act's chest treasure ("Act 1 Chest A") when
     opened.
 *   **Gold** shows as "35 Gold" on the ground and goes straight to your gold when picked up; you can carry 10,000 a
@@ -190,6 +213,7 @@ Drops are rolled the way the game words them, from its own tables:
 | Magic | Blue | 1 in 4 weapons and armor; rings, amulets and jewels always (at least) | A prefix and/or a suffix from `MagicPrefix.txt` / `MagicSuffix.txt` ("Jagged Hand Axe of the Fox") |
 | Rare | Yellow | 1 in 20 | A made-up name (`RarePrefix.txt` + `RareSuffix.txt`: "Grim Bite") and 3 to 6 affixes (only the ones the game allows on rares, never two of the same kind) |
 | Unique | Gold | 1 in 100, when the item has a unique of the monster's level or below | One of `UniqueItems.txt`'s named items ("The Gnasher"), with its own picture and properties |
+| Set | Green | 1 in 50, when the item is a piece of a set of the monster's level or below | A piece of one of the game's sets (`SetItems.txt`: "Civerb's Ward"), with its own properties; wearing more pieces of the set adds the piece's bonuses and the set's (`Sets.txt`: two worn, three, ..., the whole set). The tooltip says how many you wear |
 
 Affixes are picked as the game picks them: the item's type must suit them (`itype` / `etype`), their level can't be
 above the item's (the monster's level), and the more common ones (`frequency`) come up more. Only affixes whose every
@@ -223,11 +247,43 @@ and an immune monster (100% or more) takes none of that kind. Life and mana stol
     dimmed; point at one to see why, and its description, level and mana cost.
 *   **Left and right skill**: click the skill on either side of the control panel to pick from Attack and the skills you
     know (passives can't be picked; the left button takes only the skills the game allows there).
-*   Casting isn't in yet: the skills you pick show on the panel and are saved, but attacking is still the weapon's
-    attack, and right clicking with a skill says so.
+*   **Casting**: hold the right mouse button to use the right skill where the cursor is (again and again while you
+    hold it); the left skill is used when you click a monster, or anywhere with **Shift**. Skills cost mana
+    (`skills.txt`, less for each level) and work from the game's own numbers: damage by skill level, the missiles from
+    `Missiles.txt` with their pictures and glow, synergies and the calcs the game uses. What's in:
+    *   Missiles (Fire Bolt, Fire Ball, Ice Bolt, Charged Bolt with its scatter, Bone Spear, Teeth, Holy Bolt, Blessed
+        Hammer, Multiple Shot's fan, Lightning Fury, ...), with bursts over an area, chaining and piercing.
+    *   Novas (Frost Nova, Nova, Poison Nova), area skills (Blizzard, Meteor, Corpse Explosion), Frozen Orb's shards,
+        Glacial Spike and Ice Blast's freeze, chill and poison over time.
+    *   Weapon skills (Bash, Jab, Critical Strike, ...): the skill's attack rating and damage bonus on the next blow.
+    *   Buffs and warcries (Shout, Battle Orders, Bone Armor that soaks up damage, Thorns), passives (Dodge, the
+        Amazon's and Barbarian's masteries), auras that pulse, curses (Weaken, Amplify Damage, ...), Teleport.
+    *   Summons (Raise Skeleton, the Valkyrie, Hydra, ...): allies that follow you, fight what's near and run out when
+        their skill says so.
+        Not yet: the Druid's and Assassin's shapes and traps, Whirlwind and leaps, some rarer skills (they say so).
+
+## Town folk
+
+Click one of the town folk and you walk up to them; a box lists what they do:
+
+*   **Healers** (Akara, Fara, Ormus, Jamella, Malah) heal your life, mana and stamina (and cure poison) as you come to
+    them, the game's way.
+*   **Trade** opens their store on the left, with the inventory on the right: tabs for armor, weapons and the rest, what
+    they sell from the game's tables (each merchant's own columns in `weapons.txt`, `armor.txt` and `misc.txt`: a
+    little of everything they carry, some of it magic, nothing far above your level; potions, scrolls and keys never
+    run out). Point at an item to see its cost; click it to buy it (**Shift**: potions straight into the belt). Sell by
+    putting an item from the mouse on the store, or right clicking it in the inventory: what they pay and charge is
+    `npc.txt`'s (with its most they'll pay at each difficulty), and what you sell joins their wares. Their stock is
+    kept while the game lasts. Walking away, closing the inventory or the store's close button ends it.
+*   **Travel**: Warriv takes you between the Rogue Encampment and Lut Gholein, Meshif between Lut Gholein and the Kurast
+    Docks, Tyrael from the Pandemonium Fortress to Harrogath. The town's waypoint is yours from then on.
+*   **Hire** (Kashya, Greiz, Asheara, Qual-Kehk): five of the act's hirelings from `hireling.txt` (their kind, a level
+    about yours, the price). Your hireling follows you everywhere, fights what's near (Rogue Scouts shoot fire or cold
+    arrows from afar), shows top left with their life, gets a level as you get yours (staying a level or so behind),
+    and is saved with you. Hiring another sends the first away. When they die, **Resurrect** brings them back for
+    gold.
 
 ## Not yet
 
-Casting skills, magic items, the stash, quests, NPC dialogue and
-trading, hirelings, items shown on the character, difficulty levels. Each game has its own random world seed: the
+Some skills (see above), quests, NPC dialogue, difficulty levels. Each game has its own random world seed: the
 areas keep their layout while you play.
