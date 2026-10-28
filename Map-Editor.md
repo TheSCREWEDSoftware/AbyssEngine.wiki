@@ -1,9 +1,16 @@
 # Map Editor
 
-**Main menu › Map Editor › Map Editor** (needs the `DEBUG_SHOW_MAP_EDITOR` [option](CMake-Options), on by default).
+**Main menu › Map Editor › Map Editor** (needs the `DEBUG_SHOW_MAP_EDITOR` [option](CMake-Options), on by default),
+or on its own, without the game's menus:
+
+    AbyssEngine --editor                         the editor straight away (Back quits)
+    AbyssEngine --editor mymap                   opening one of your maps (maps/mymap.abm), or any .abm file by its path
+    AbyssEngine --editor act1/town/townN1.ds1    opening one of the game's areas (its path in the MPQs)
 
 Open the game's own areas or build your own maps from the game's tile sets, place monsters, NPCs and objects, and
-try them straight away in the [Testing Grounds](Testing-Grounds-and-Free-Roam).
+try them straight away in the [Testing Grounds](Testing-Grounds-and-Free-Roam). New to it? The
+[Map Editor Guide](Map-Editor-Guide) goes from the first room to putting a map in the game with a
+[mod](Modding).
 
 ## Screen
 
@@ -16,14 +23,15 @@ try them straight away in the [Testing Grounds](Testing-Grounds-and-Free-Roam).
 
 | Tab | Left click | Right click |
 |-----|------------|-------------|
-| **Floor** | Paint the selected floor tile (hold and drag to paint many) | Remove the floor |
+| **Floor** | Paint the selected floor tile (hold and drag to paint many); **Shift**+click fills the area of the same floor joined to that tile | Remove the floor |
 | **Wall** | Place the selected wall / corner / door / pillar / tree / roof | Remove the top wall of that tile |
 | **Shadow** | Paint a shadow | Remove it |
-| **Units** | Place the selected monster, NPC, object or player (animated) | Remove the nearest unit |
+| **Units** | Place the selected monster, NPC, object or player (animated); **Q** / **E** turn the one under the mouse | Remove the nearest unit |
 
 The monsters, NPCs and players for **Units** are loaded when the editor opens (under its loading screen), so the tab is ready the first time you click it.
 
-**Fill Floor** (Floor tab) covers the whole map with the selected floor.
+**Fill Floor** (Floor tab) covers the whole map with the selected floor; **Shift**+click fills only the patch you click
+(the tiles joined to it side by side that have the same floor, or no floor), as one change to undo.
 
 ## Moving around
 
@@ -54,8 +62,20 @@ The monsters, NPCs and players for **Units** are loaded when the editor opens (u
     (a saved game area comes back exactly as it was).
 *   **Play**: try the map in the Testing Grounds right away. **Back** there returns to the editor with your map as you
     left it (its file and its undo history too).
+*   **Try in Area** (right, above Back): for one of the game's presets that a built area is made of (a cave's room, the
+    Den of Evil's last room, a wilderness border or filler; `lvlprest.txt` says which), the area is built with your copy
+    of it in place of the game's and played in the Testing Grounds, starting on it. A build doesn't always use every
+    piece, so it tries a few layouts; if none fits (its exits don't match any room the area needs) it says so. **Back**
+    returns to the editor with your map as it was.
 *   **Back** (or **Esc**) asks first: with unsaved changes it offers **Save** (into the map's file, or asks for a name),
     **Leave** (lose them) or **Cancel**; otherwise "Return to the main menu?".
+
+## Copy and paste
+
+**Ctrl**+drag over the map picks a block of tiles (outlined in blue; **Ctrl**+right click lets go of it). **Ctrl+C**
+copies it: every floor, wall and shadow layer of each tile, and the units standing on them (their facing too).
+**Ctrl+V** puts the copy down with its top corner on the tile under the mouse, as one change to undo. What's copied
+stays while the program runs, so it can go from one map into another. Up to 64 x 64 tiles at a time.
 
 ## Undo, redo and not losing work
 
@@ -109,7 +129,5 @@ Plain text, so maps can be compared and merged in git:
 Cell bits: `prop1` (bits 0-7, 0 = empty), sequence/sub-index (8-13), orientation (14-19), style/main-index (20-25),
 hidden (31).
 
-## Not done yet
-
-*   Rotating placed units
-*   The game's objects (chests, waypoints...) in opened areas
+Opening one of the game's areas brings its units in too: the monsters and town folk its preset places, and its
+objects (chests, waypoints, torches, doors, ...), counted under the tile sets ("41 units").

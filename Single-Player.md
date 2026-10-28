@@ -1,7 +1,7 @@
 # Single Player
 
 **Main menu › Single Player** opens the character list. This is the start of the real game: characters are kept
-between sessions, gain experience and levels, carry, wear and drop items and learn and cast skills. There are no quests yet (see [Feature Status](Feature-Status)).
+between sessions, gain experience and levels, carry, wear and drop items and learn and cast skills, and do the acts' quests (see [Feature Status](Feature-Status) for what's left).
 
 ## Character list
 
@@ -67,7 +67,7 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 | **Home** | Back to the act's town |
 | **Space** | Close the open screens |
 | **Print Screen** | Screenshot (saved in `screenshots` next to `abyss.ini`) |
-| **Tab** | Automap: what you've seen of the area, from the game's automap pieces, with the ways out labelled and waypoints, shrines and wells marked |
+| **Tab** | Automap: what you've seen of the area, from the game's automap pieces, with the ways out labelled and waypoints, shrines and wells marked; over the whole view or small in the top right corner (Options › Gameplay › Automap) |
 | Walk out of town / click an entrance | On into the next area, or into a cave, tomb or dungeon (see [Walking between areas](Testing-Grounds-and-Free-Roam#walking-between-areas)) |
 | **L** | Lighting: day, dusk, night |
 | **Esc** | Close the open panel; with none open, the game menu: **Options**, **Save and Exit Game**, **Return to Game** (the world waits while it's open) |
@@ -79,7 +79,7 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 
 | Action | Mouse | Keyboard | Controller | What it does |
 |---|---|---|---|---|
-| Move / attack / use | `Mouse Left` | - | - | Classic: walk where you click, attack what you click, open what you click |
+| Move / attack / use | `Mouse Left` | - | - | Original: walk where you click, attack what you click, open what you click |
 | Move up | - | `Up` | `Pad Left Stick Up` | Modern and Combined movement: walk towards the top of the screen |
 | Move down | - | `Down` | `Pad Left Stick Down` | Modern and Combined movement |
 | Move left | - | `Left` | `Pad Left Stick Left` | Modern and Combined movement |
@@ -88,25 +88,46 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 | Run (hold) | - | `Left Ctrl` | - | Run (or walk, when running is on) while held |
 | Stand still | - | `Left Shift`, `Right Shift` | - | Attack without walking; clicks don't move you |
 | Attack | - | `E` | `Pad Button 1 (Left)` | Modern and Combined movement: attack what's under the mouse, or the nearest monster |
-| Right skill / drop monster | `Mouse Right` | - | - | Free Roam: drop the selected monster; Single Player: the right skill, cast where the cursor is (held: again and again) |
+| Right skill / drop monster | `Mouse Right` | - | - | Free Roam: drop the selected monster; Single Player: the right skill (casting isn't in yet) |
+| Swap weapons | - | `W` | - | Expansion: swap weapon sets |
+| Skill 1 | - | `F1` | - | Over a skill in a skill picker: bind it to this key; otherwise put it on its button |
+| Skill 2 | - | `F2` | - | (like Skill 1) |
+| Skill 3 | - | `F3` | - | (like Skill 1) |
+| Skill 4 | - | `F4` | - | (like Skill 1) |
+| Skill 5 | - | `F5` | - | (like Skill 1) |
+| Skill 6 | - | `F6` | - | (like Skill 1) |
+| Skill 7 | - | `F7` | - | (like Skill 1) |
+| Skill 8 | - | `F8` | - | (like Skill 1) |
 | Skill tree | - | `T` | - | Single Player: the skill tree (spend skill points) |
+| Skill speed bar | - | `S` | - | The skills bound to F1-F8 in a row above the right skill: click one to use it |
 | Use belt 1 | - | `1` | - | Drink what's in belt slot 1 |
 | Use belt 2 | - | `2` | - | Drink what's in belt slot 2 |
 | Use belt 3 | - | `3` | - | Drink what's in belt slot 3 |
 | Use belt 4 | - | `4` | - | Drink what's in belt slot 4 |
+| Show belt | - | `` ` `` | - | The belt's rows above the bottom one (they show while the mouse is over the belt too) |
 | Character screen | - | `A`, `C` | - | - |
 | Inventory | - | `B`, `I` | - | Single Player: the inventory (items, what you wear) |
 | Party screen | - | `P` | - | Multiplayer: who's in the game; invite them to your party, accept, or leave |
+| Hireling screen | - | `O` | - | Single Player: the hireling's screen (as clicking their portrait) |
+| Quest log | - | `Q` | - | Single Player: the quests, act by act, and where each one stands |
+| Message log | - | `M` | - | The last things said to you: messages and chat |
+| Help | - | `H` | - | The controls and their keys, over the game |
 | Clear screen | - | `Space` | - | Close the open screens and panels |
 | Show items | - | `Left Alt` | - | Show the names of items on the ground while held |
+| Show portraits | - | `Z` | - | Hide or show the hireling's portrait |
 | Waypoint / places | - | `V` | - | Travel by waypoint (in town or next to one); Free Roam: the Places list |
 | Back to town | - | `Home` | - | Single Player: back to the act's town |
 | Automap | - | `Tab` | - | Show or hide the map of the explored area |
+| Center automap | - | `F9` | - | Switch the automap between the whole view and the corner |
+| Fade automap | - | `F10` | - | The automap see-through, or solid |
+| Party on automap | - | `F11` | - | Your party on the automap, or not |
+| Names on automap | - | `F12` | - | The names of the ways out and of players on the automap, or not |
 | Zoom in | `Wheel Up` | - | - | Closer (the automap, and the view in Free Roam and the Map Editor) |
 | Zoom out | `Wheel Down` | - | - | Further out |
 | Day / dusk / night | - | `L` | - | Cycle the light (debug) |
 | Screenshot | - | `PrintScreen` | - | Saves a picture in the screenshots folder next to abyss.ini |
 | Chat | - | `Return` | - | Multiplayer: type a message (Enter sends it, Esc stops) |
+| Clear messages | - | `N` | - | Clear the messages and chat on the screen (the log keeps them) |
 
 <!-- keys:end -->
 
@@ -117,7 +138,9 @@ the left skill, a spot for dropping items on the ground (between the skills), th
     damage) plus Strength's bonus (and Dexterity's, for weapons that have one). **Attack rating** comes from Dexterity,
     **defense** is Dexterity / 4 plus what you wear.
 *   **Experience** for each kill comes from the game's tables (`monstats.txt` / `MonLvl.txt`, normal difficulty): a
-    Zombie gives 33. Levels follow `experience.txt` (500 for level 2, 1,500 for level 3, ...).
+    Zombie gives 33. Levels follow `experience.txt` (500 for level 2, 1,500 for level 3, ...). Like the game, a monster
+    more than 5 levels below you gives less (81%, 62%, 43%, 24%, then 5%), one more than 5 above gives your level over
+    its level, and `experience.txt`'s ExpRatio takes some off at the top levels (quest rewards are as they are).
 *   **Levelling up** gives 5 stat points and a skill point and fills life, mana and stamina; you hear the level-up
     sound and "New stats!" blinks until you spend them. On the character screen, click the **+** next to a stat to
     spend a point. Vitality adds life and stamina, Energy adds mana, at your class's rates.
@@ -131,6 +154,9 @@ the left skill, a spot for dropping items on the ground (between the skills), th
     all back (into the inventory or at your feet if you've put on other things since). Saving and exiting before you get
     there gives it back to you next time. **Hardcore** characters die for good: they stay in the list as "Dead" and can't
     be played.
+*   **/players 1-8**: Enter opens a command line; `/players 3` makes the monsters made from then on as tough as for
+    three players (half as much life and experience again for each player after the first) and drops come more often
+    (the game's NoDrop rule). It goes back to 1 in each new game, like the game's; `/players` alone says what it is.
 
 ### Monsters
 
@@ -140,13 +166,19 @@ the left skill, a spot for dropping items on the ground (between the skills), th
 *   **Champions and uniques**: about one pack in ten is special. Champions (named in blue) have three times the life,
     hit harder and faster and drop better (`TreasureClass2`). A unique (gold, named the game's way from
     `UniquePrefix.txt`, `UniqueSuffix.txt` and `UniqueAppellation.txt`: "Bane Burn the Sharp") has four times the life,
-    hits harder, has one of the game's powers (extra strong, extra fast, stone skin, or fire, cold or lightning
-    enchanted) and comes with its minions; it drops from `TreasureClass3`. The super uniques the area presets place
+    hits harder, has one of the game's powers (extra strong, extra fast, stone skin, fire, cold or lightning
+    enchanted, or aura enchanted: Might, Holy Fire, Holy Freeze or Holy Shock round it, seen on it) and comes with its
+    minions; it drops from `TreasureClass3`. The super uniques the area presets place
     (Bishibosh, Rakanishu, Griswold, ...) are named and tough too, with their own treasure (`SuperUniques.txt`).
 *   **What they do**: archers (`monstats.txt` MissA1: the Dark Wood's corrupt archers, skeleton archers) stand back and
     shoot, stepping away when you get close; casters throw their spells now and then (Skill1/Skill2 with a missile: the
     Fallen Shamans' fire, Andariel's poison, Mephisto's bolts, novas round them), at the spell's own damage; the Fallen
     scatter for a moment when one of them dies near them; and a pack comes all together once one of it has seen you.
+    Some curse you (the Succubus witches: Amplify Damage or Weaken; the Summoner: Weaken; Doom Knights: Decrepify or
+    another): Amplify Damage lets more of their blows through, Weaken takes from your damage, Decrepify does a bit of
+    both and slows you; it shows over your head while it lasts. Zakarum priests and imps teleport next to you, Sand
+    Leapers leap at you, frog demons and tentacles go under the ground (out of reach) and come up beside you. A monster's cold slows you for a moment. In multiplayer games curses, auras and cold reach
+    every player.
 *   **Waypoints**: you start knowing the Rogue Encampment's. Click a waypoint to light it up ("Waypoint found."); it
     then shows in the waypoint list (V in town or next to a waypoint), and travelling to it puts you next to it. Found
     waypoints are kept with the character.
@@ -154,6 +186,29 @@ the left skill, a spot for dropping items on the ground (between the skills), th
     doors, and red portals to Tristram, the Arcane Sanctuary, Duriel's Lair and the hells). Indoors it's dark except for
     the light around you; outdoors it rains (snows in Act V) now and then where the game has rain; each area plays its
     own music.
+*   **Superior, low quality and ethereal items**: plain weapons and armor are sometimes *Superior* (one of
+    `QualityItems.txt`'s improvements: damage, defense, attack rating or durability) or, below level 40, *Crude*,
+    *Cracked*, *Damaged* or *Low Quality* (a quarter less damage or defense, a third less durability). Weapons and armor
+    that aren't unique or set are now and then *Ethereal*: half again the damage or defense, half the durability, 10 less
+    strength and dexterity needed, and they can't be repaired. Ethereal and socketed plain items are named in grey.
+*   **Charms** (small, large and grand) give their magic from anywhere in the inventory, like the game (not from the
+    stash or the cube).
+*   **Two weapon sets** (expansion characters): **W** or the **I** / **II** tabs above the hands in the inventory swap
+    to the other set, with its own left and right skills, like the game. Both are saved.
+*   **Town Portal**: right click a scroll or tome of Town Portal (in the inventory or the belt; text mode: **u** on it)
+    outside town and a blue portal opens beside you. Through it you're in the act's town, by its other end; back
+    through that one you're where you opened it, and it closes. A new portal closes the old one. In multiplayer games
+    everyone sees it (named "<you>'s Town Portal") and your party can go through it both ways.
+*   **Locked chests** ("Locked Chest") take a key from your inventory (one off the stack; the Assassin opens them
+    without). Some chests and other containers are **trapped** (objects.txt's TrapProb), with no sign: opening one
+    strikes you with lightning, harder in later areas.
+*   **Shrines** do the game's shrine effects (`shrines.txt`): health and mana shrines fill you up; the others are one
+    of Refilling, Armor (+100% defense), Combat (+200% attack rating and damage), the four Resist shrines (+75%), Skill
+    (+2 to your skills), Mana Recharge (+400%), Stamina (running doesn't tire you), Experience (+50%), Gem (one of your
+    gems a grade up, or a chipped one), Portal (a Town Portal), Exploding and Poison (a pile of exploding or gas
+    potions), Fire (everything near it, you too, loses half its life) and Monster (the nearest
+    monster becomes a champion), the rarer ones less often. A booster lasts its time from the table (one at a time: a
+    new one replaces it) and shows in the message line. **Wells** fill life, mana and stamina. Shrines with a reset time in `shrines.txt` light up again after it (5 minutes for most boosters; Single Player); the rest, and wells, are used once.
 *   The game is **saved** when you travel, level up, die and exit. Saves are text files in the `save` folder next to
     `abyss.ini` (`<name>.abc`); they're not compatible with the original game's `.d2s` files.
 
@@ -168,7 +223,7 @@ page number under the grid, next to the gold). The square button in its bottom c
 *   **Click** an item to pick it up; it follows the mouse. **Click** again to put it down: in the grid (a green patch
     shows where), or in a slot it suits. Putting it on another item swaps them. Close the inventory with an item on the
     mouse and it goes back where it came from (or anywhere it fits; with no room at all it stays on the mouse).
-*   **Picking up what you wear**: **Classic** (the game's way) takes it off at once; **Modern** (Options › Gameplay ›
+*   **Picking up what you wear**: **Original** (the game's way) takes it off at once; **Modern** (Options › Gameplay ›
     Worn gear) leaves it worn, faded in its slot, until you put it in the grid or another slot.
 *   **Wearing**: an item goes only where it suits (a helm on the head, a shield in a hand, ...) and only if you meet its
     requirements; ones you can't use yet are tinted red, with their unmet requirements in red. A two-handed weapon needs
@@ -222,6 +277,10 @@ magic. What's in a socket stays there.
     random worn piece). The tooltip shows "Durability: 12 of 24" (red when it's low); the game warns when something is
     about to break. At 0 it's **broken**: tinted red, and it does nothing (a broken weapon fights like bare hands, broken
     armor gives no defense or magic) until it's repaired.
+*   **Arrows, bolts and throwing weapons** are used up: a bow needs a quiver of arrows in the other hand and a crossbow
+    a quiver of bolts (they go with the two-handed bow), one taken for each shot (Multiple Shot and the like too: one a
+    shot, however many it splits into); an empty quiver is gone. Javelins, throwing axes and knives use up their stack;
+    at none they don't throw ("Out of ammo") until a blacksmith's **Repair everything** fills them up (a gold each).
 *   **Repair**: the blacksmiths (Charsi, Fara, Hratli, Halbu, Larzuk) have **Repair everything** in their menu, with
     the price: each item's worth times the part worn away times `npc.txt`'s "rep mult". It covers what you wear and
     what you carry.
@@ -250,7 +309,11 @@ magic. What's in a socket stays there.
     TreasureClass1, e.g. "Act 1 H2H A") and `TreasureClassEx.txt` says what it picks, maybe nothing: gold, potions,
     scrolls, keys, arrows, weapons and armor of about the monster's level (the game's own "weap3", "armo6" groups,
     from the items' levels). Up to six things a monster. Weapons, armor, rings, amulets and jewels can come out
-    [magic, rare or unique](#magic-rare-and-unique-items), some with [sockets](#sockets-gems-and-runes).
+    [magic, rare or unique](#magic-rare-and-unique-items), some with [sockets](#sockets-gems-and-runes). Which, the
+    game's way: `itemratio.txt` (classic or expansion rows, exceptional and elite items, a class's own items) gives
+    each quality's chance from the monster's level against the item's, Magic Find makes the better ones likelier, and
+    the treasure classes' Unique / Set / Rare / Magic columns (bosses and champions) better still; a plain weapon or
+    armor is then maybe superior, or low quality when the monster is about the item's level. A mod can change all of it.
 *   **Chests, caskets, urns, barrels, crates, corpses and racks** drop the act's chest treasure ("Act 1 Chest A") when
     opened.
 *   **Gold** shows as "35 Gold" on the ground and goes straight to your gold when picked up; you can carry 10,000 a
@@ -262,20 +325,21 @@ Drops are rolled the way the game words them, from its own tables:
 
 | Quality | Colour | How often | What it has |
 |---|---|---|---|
-| Magic | Blue | 1 in 4 weapons and armor; rings, amulets and jewels always (at least) | A prefix and/or a suffix from `MagicPrefix.txt` / `MagicSuffix.txt` ("Jagged Hand Axe of the Fox") |
-| Rare | Yellow | 1 in 20 | A made-up name (`RarePrefix.txt` + `RareSuffix.txt`: "Grim Bite") and 3 to 6 affixes (only the ones the game allows on rares, never two of the same kind) |
-| Unique | Gold | 1 in 100, when the item has a unique of the monster's level or below | One of `UniqueItems.txt`'s named items ("The Gnasher"), with its own picture and properties |
-| Set | Green | 1 in 50, when the item is a piece of a set of the monster's level or below | A piece of one of the game's sets (`SetItems.txt`: "Civerb's Ward"), with its own properties; wearing more pieces of the set adds the piece's bonuses and the set's (`Sets.txt`: two worn, three, ..., the whole set). The tooltip says how many you wear |
+| Magic | Blue | `itemratio.txt`'s Magic (about 1 in 30 from a plain monster; bosses' treasure classes far more); rings, amulets and jewels always (at least) | A prefix and/or a suffix from `MagicPrefix.txt` / `MagicSuffix.txt` ("Jagged Hand Axe of the Fox") |
+| Rare | Yellow | `itemratio.txt`'s Rare | A made-up name (`RarePrefix.txt` + `RareSuffix.txt`: "Grim Bite") and 3 to 6 affixes (only the ones the game allows on rares, never two of the same kind) |
+| Unique | Gold | `itemratio.txt`'s Unique (a few in a thousand), when the item has a unique of the monster's level or below | One of `UniqueItems.txt`'s named items ("The Gnasher"), with its own picture and properties |
+| Set | Green | `itemratio.txt`'s Set, when the item is a piece of a set of the monster's level or below | A piece of one of the game's sets (`SetItems.txt`: "Civerb's Ward"), with its own properties; wearing more pieces of the set adds the piece's bonuses and the set's (`Sets.txt`: two worn, three, ..., the whole set). The tooltip says how many you wear |
 | Crafted | Orange | Made in the cube (`cubemain.txt`'s crafting recipes: a magic item, a jewel, a rune and a perfect gem) | Named like a rare, the recipe's own magic and 1 to 4 random affixes (more at higher levels) |
 
 Affixes are picked as the game picks them: the item's type must suit them (`itype` / `etype`), their level can't be
-above the item's (the monster's level), and the more common ones (`frequency`) come up more. Only affixes whose every
+above the item's affix level (the game's rule from the monster's level and the item's own, plus its "magic lvl" for
+wands, staves, orbs and circlets), and the more common ones (`frequency`) come up more. Only affixes whose every
 property the engine knows are used, so what an item says is what it does; uniques keep the properties the engine
 knows and leave out the rest.
 
 | Works | Shown, but doesn't do anything yet |
 |---|---|
-| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison over two seconds), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold, Magic Find (better drops from what you kill, with the game's diminishing returns for rare, set and unique), Increased Attack Speed and Faster Hit Recovery (quicker swing and get-hit animations, diminishing like the game's), Increased Chance of Blocking, Attacker Takes Damage (and Lightning Damage), **+skills** (All Skills, a class's skills, a skill tree's, one skill: they add to skills you have a point in, the skill tree shows the total in blue; "+N to Guided Arrow" on anyone's item gives it even without a point, but only to the class it belongs to), Maximum Durability, Indestructible, sockets on uniques, Regenerate Mana, Increase Maximum Mana, Defense and Maximum Damage based on character level, Damage and Attack Rating against Undead and Demons (`monstats.txt` lUndead / hUndead / demon), Crushing Blow (a quarter of what's left of a monster's life, an eighth for bosses and uniques), Deadly Strike, Ignore Target's Defense (not on bosses and uniques), Life and Mana after each Kill, Damage Taken Goes To Mana, Damage Reduced by % (at most 50), chance to cast a skill on striking or when struck (missiles, novas, area skills and curses, free, at the item's level), auras when equipped, Requirements -N%, **charges** ("Level 3 Fire Bolt (12/20 Charges)": the skill goes on a mouse button, from the picker beside Attack, at the item's level; each use takes a charge instead of mana; repairing fills them, for a little more gold), Light Radius (the pool of light indoors and at dusk or night), Magic Damage Reduced (off each fire, cold and lightning hit, after resistance) | (properties the engine doesn't know at all are left off uniques; affixes that have them don't roll) |
+| Strength, Dexterity, Vitality, Energy (requirements count them, like the game; the character screen shows them in blue), Life, Mana, Stamina, Attack Rating (and %), Defense, Enhanced Defense (of the item it's on), Enhanced Damage (on a weapon: its damage; elsewhere: added to strength's bonus), minimum / maximum damage, fire / cold / lightning / poison damage (added to each blow, against the monster's resistance to it; poison over two seconds), resistances, Life and Mana Stolen per Hit, Replenish Life, Faster Run/Walk, Damage Reduced, Extra Gold, Magic Find (better drops from what you kill, with the game's diminishing returns for rare, set and unique), Increased Attack Speed and Faster Hit Recovery (quicker swing and get-hit animations, diminishing like the game's), Increased Chance of Blocking, Attacker Takes Damage (and Lightning Damage), **+skills** (All Skills, a class's skills, a skill tree's, one skill: they add to skills you have a point in, the skill tree shows the total in blue; "+N to Guided Arrow" on anyone's item gives it even without a point, but only to the class it belongs to), Maximum Durability, Indestructible, sockets on uniques, Regenerate Mana, Increase Maximum Mana, Defense and Maximum Damage based on character level, Damage and Attack Rating against Undead and Demons (`monstats.txt` lUndead / hUndead / demon), Crushing Blow (a quarter of what's left of a monster's life, an eighth for bosses and uniques), Deadly Strike, Ignore Target's Defense (not on bosses and uniques), Life and Mana after each Kill, Damage Taken Goes To Mana, Damage Reduced by % (at most 50), chance to cast a skill on striking or when struck (missiles, novas, area skills and curses, free, at the item's level), auras when equipped, Requirements -N%, **charges** ("Level 3 Fire Bolt (12/20 Charges)": the skill goes on a mouse button, from the picker beside Attack, at the item's level; each use takes a charge instead of mana; repairing fills them, for a little more gold), Light Radius (the pool of light indoors and at dusk or night), Magic Damage Reduced (off each fire, cold and lightning hit, after resistance), Open Wounds (the monster bleeds for 8 seconds, more as you go up), Freezes Target (it stops, then stays slowed a second; half as long for bosses), Slows Target (at most 50%, 25% for bosses), Knockback, Hit Causes Monster to Flee (not bosses and uniques), -% Target Defense (at most half, a quarter for bosses), Cannot Be Frozen, Half Freeze Duration, Poison Length Reduced (poison on you is all at once here, so it's less of it, at most 75%), Prevent Monster Heal (shown; monsters don't heal in the engine yet) | (properties the engine doesn't know at all are left off uniques; affixes that have them don't roll) |
 
 Uniques, set pieces and some magic affixes colour the item's picture in the inventory and on the ground, like the
 game (the item's `InvTrans` colour shift from `data/global/items/Palette`, and the colour from `invtransform` /
@@ -384,7 +448,10 @@ Click one of the town folk and you walk up to them; a box lists what they do:
 
 **Q** (or the mini panel's Quest Log) shows the quests on the left, act by act, with the game's names and steps from
 its string tables ("Den of Evil: Kill all the monsters in the Den"): white while open, green when there's a reward
-waiting, gold when done. Each difficulty has its own. What's in:
+waiting, gold when done. Each difficulty has its own. Like the game's log, clicking a quest plays again what its giver
+said when they set it: their words beside the log and their voice. The game's films come at their moments, once a character (from
+`d2video.mpq` / `d2xvideo.mpq`, when you have them; not in multiplayer or text mode): Act II, III and IV's the first
+time you reach the act's town, Diablo's end when he dies, and Lord of Destruction's end when Baal does. What's in:
 
 | Quest | Done when | Reward |
 |---|---|---|
@@ -398,7 +465,7 @@ waiting, gold when done. Each difficulty has its own. What's in:
 | The Guardian, Terror's End, Hell's Forge | Mephisto, Diablo, Hephasto dead (Diablo and Hephasto are put in their areas) | |
 | The Fallen Angel | Izual is dead (put in the Plains of Despair) | Tyrael: 2 skill points |
 | Siege on Harrogath | Shenk the Overseer is dead (put in the Bloody Foothills) | Qual-Kehk: sockets in the plain weapon in your hand (or your body armor) |
-| Prison of Ice | you reach the Frozen River | Malah: +10 to all resistances for good |
+| Prison of Ice | you reach the Frozen River | Malah: +10 to all resistances for good; Anya: **Personalize an item** once (the magic, rare, set or unique weapon in your hand, else your body armor or helm, becomes "Name's ...") |
 | Betrayal of Harrogath, Eve of Destruction | Nihlathak, Baal dead | |
 | The Horadric Staff | the Horadric Cube (its chest in the Halls of the Dead), the Staff of Kings (its chest in the Maggot Lair) and the Amulet of the Viper put together in the cube, and the staff put in the orifice in Tal Rasha's true tomb | |
 | Tainted Sun | you use the altar in the Claw Viper Temple (it gives the Amulet of the Viper) | |
@@ -423,11 +490,19 @@ quest items, three gems or runes into the next grade (with a gem for the higher 
 amulet (and back), rerolling a magic item with three perfect gems, magic weapons with a socket from three gems, the
 prismatic amulet and garnet / cobalt / coral / jade rings, repairing with a rune, unsocketing, unique and rare weapons
 and armor made exceptional or elite (their magic kept), **crafted items** (Hit Power, Blood, Caster and Safety: the
-magic item can be its exceptional or elite version too). Recipes that need what this engine doesn't have (low and
-superior quality, the Pandemonium portals) aren't there. **The cow level**: Wirt's body in Tristram gives his leg; transmute it with a Tome of Town Portal
+magic item can be its exceptional or elite version too). Low quality weapons and armor made normal again (Ral or
+Ort and a chipped gem) are in too. **The cow level**: Wirt's body in Tristram gives his leg; transmute it with a Tome of Town Portal
 in the Rogue Encampment, once Baal is beaten on that difficulty, and you're taken to the Moo Moo Farm (Hell Bovines and
 the Cow King). What's inside is kept with the character; any cube you carry opens it.
-In multiplayer games bosses that aren't in the presets aren't put there yet.
+
+**Pandemonium** (Hell): the Countess, the Summoner and Nihlathak can drop the Keys of Terror, Hate and Destruction.
+The three keys transmuted in Harrogath take you to one of Matron's Den (Lilith), the Forgotten Sands (Uber Duriel) or
+the Furnace of Pain (Uber Izual), one not yet opened this game; those three drop Diablo's Horn, Baal's Eye and
+Mephisto's Brain, and the three organs transmuted in Harrogath take you to Uber Tristram, where Uber Mephisto, Uber
+Diablo and Uber Baal wait. The last of the three to fall leaves the **Hellfire Torch**. An Uber beaten stays beaten
+for the game. **The Diablo Clone** (the single player way): sell The Stone of Jordan to a merchant and Diablo walks
+the earth: he's in the next area that's made, out of town, and leaves **Annihilus**.
+In multiplayer games the bosses the presets leave out are there from the start, the same for everyone.
 
 ## Text mode
 
@@ -449,6 +524,8 @@ players and items. Under it are your life, mana, gold and where you are, and the
 | `u` | use what's next to you: talk to someone, open a chest or door, take a waypoint |
 | `g` | pick up the nearest item |
 | `1`-`4` | drink from the belt; in someone's menu, the choice with that number |
+| `m` | the map a tile a letter: what you've seen of the area (`>` ways out, `W` waypoints, `&` the others); `m` again goes back |
+| `b` | the bell on or off: it rings when you're hit, and every few seconds while your life is under a quarter |
 | `t` | go back to town |
 | `i` | your items: a letter picks one, then `w` wears it, `u` uses it (potions), `x` drops it, `s` sells it (while a store is open), `p` puts it in the stash (in town), `b` in the Horadric Cube. In town the stash is listed too (`A`-`Z` takes an item out), and the cube's inside when you carry it (`1`-`9` takes one out, `0` transmutes). `i` or Esc goes back to the map |
 | `Q` | save and quit |
@@ -461,5 +538,4 @@ ten times a second. It still reads the game's MPQs, pictures included, because t
 
 ## Not yet
 
-Some skills (see above), the quests above that need quest items, NPC dialogue. Each game has its own random world seed: the
-areas keep their layout while you play.
+Some skills (see above). Each game has its own random world seed: the areas keep their layout while you play.

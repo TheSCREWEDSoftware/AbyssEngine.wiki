@@ -25,4 +25,6 @@
 
 *   [Catalog](Catalog)
 *   [Map Editor](Map-Editor)
+*   [Map Editor Guide](Map-Editor-Guide)
+*   [Modding](Modding)
 *   [Testing Grounds and Free Roam](Testing-Grounds-and-Free-Roam)

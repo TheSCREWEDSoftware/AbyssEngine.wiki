@@ -47,7 +47,7 @@ ScaleQuality = nearest      # nearest, linear or best: how the 800x600 picture i
 InitialScale = 1.0          # window = 800x600 times this, unless Resolution is set
 FullScreen = false          # Alt+Enter toggles full screen while running
 # Resolution = 1080p        # 720p, 1080p, 1440p, 4k or e.g. 1600x1200 (the game keeps its 4:3 shape)
-FrameRate = 60              # frames a second at most: 25 = Classic (the game's), 60 = Modern, unlimited
+FrameRate = 60              # frames a second at most: 25 = Original (the game's), 60 = Modern, unlimited
 Brightness = 50             # 0-100 each; 50 = the picture as the game made it
 Contrast = 50
 Gamma = 50
@@ -64,6 +64,8 @@ MouseSpeedX = 100           # pointer speed in percent (100 = the system's own);
 MouseSpeedY = 100
 MatchAxes = true            # true: MouseSpeedX for both
 WheelSpeed = 100            # percent of each wheel step; 25-400
+PadMenus = Console          # a controller in the menus: Console (jump between buttons, like Diablo III) or Cursor
+PadPointerSpeed = 100       # how fast a stick moves the pointer, percent; 25-300
 
 [Network]
 # Lobby = lobby.example.com:4002  # abyss-lobby, for Multiplayer > Browse > Online
@@ -90,7 +92,7 @@ d2speech.MPQ
 |---------|---------|
 | `BasePath` | Folder containing the MPQs, with or without a slash at the end (quotes around it are fine). An entry in `[MPQs]` given as a full path is used as it is. |
 | `Locale` | Font set: `latin` for English and other Latin-alphabet languages. |
-| `DataFolder` | Optional. A folder of loose game files read before the MPQs, in the MPQs' paths (`data/global/excel/weapons.txt`, lower case): what `AbyssEngine --extract` writes, or your own changes to the tables (a mod). Files that aren't there come from the MPQs as usual. |
+| `DataFolder` | Optional. A folder of loose game files read before the MPQs, in the MPQs' paths (`data/global/excel/weapons.txt`, lower case): what `AbyssEngine --extract` writes, or your own changes to the tables (a mod). Files that aren't there come from the MPQs as usual. Text mode runs from such a folder alone, with no MPQs at all (pictures and sounds it doesn't need are left out). |
 | `SkipIntroMovies` | `true` starts at the main menu (the `DEBUG_SKIP_INTRO` build option does this regardless). |
 | `Resolution` | Window size. The game is drawn at 800x600 and scaled, with black bars on wide screens. |
 | `[MPQs]` | Which MPQs to load, highest priority first. On Linux the names are matched without caring about upper/lower case. |
